@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ImageStatus {
+  ACCEPTED
+  REJECTED
+}
+
+model ImageUpload {
+  id              String      @id @default(uuid())
+  originalName    String
+  mimeType        String
+  size            Int
+  status          ImageStatus
+  rejectionReason String?
+  s3Key           String?
+  s3Url           String?
+  width           Int?
+  height          Int?
+  perceptualHash  String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([status, perceptualHash])
+}
